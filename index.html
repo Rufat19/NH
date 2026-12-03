@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2ea">
+    <meta name="description" content="Nargiz's Handmade — Bakıda sevgi ilə hazırlanmış toxunma çantalar.">
+    <title>NH — Nargiz's Handmade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="NH ana səhifə">
+        <span class="brand-mark">NH</span>
+        <span class="brand-name"><span data-brand-name>NARGIZ'S</span> <span>HANDMADE</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Əsas menyu">
+        <a href="#collection">Kolleksiya</a>
+        <a href="#story">Hekayəmiz</a>
+        <a href="#contact">Əlaqə</a>
+      </nav>
+      <div class="header-actions">
+        <button class="cart-trigger" id="cart-open" type="button" aria-label="Səbəti aç">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+          <span>Səbət</span><span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="admin-trigger" id="admin-open" type="button" aria-label="İdarəetmə">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.6 2.6l-.1-.1a1.8 1.8 0 0 0-3.1 1.3v.2a1.8 1.8 0 1 1-3.7 0v-.2a1.8 1.8 0 0 0-3.1-1.3l-.1.1a1.8 1.8 0 1 1-2.6-2.6l.1-.1A1.8 1.8 0 0 0 3 11.9h-.2a1.8 1.8 0 1 1 0-3.7H3a1.8 1.8 0 0 0 1.3-3.1l-.1-.1a1.8 1.8 0 1 1 2.6-2.6l.1.1A1.8 1.8 0 0 0 10 1.2V1a1.8 1.8 0 1 1 3.7 0v.2a1.8 1.8 0 0 0 3.1 1.3l.1-.1a1.8 1.8 0 1 1 2.6 2.6l-.1.1a1.8 1.8 0 0 0 1.3 3.1h.2a1.8 1.8 0 1 1 0 3.7h-.2a1.8 1.8 0 0 0-1.3 3.1Z"/></svg>
+          <span>İdarəetmə</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero page-width">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span id="hero-eyebrow">ƏLLƏ, SEVGİ İLƏ HAZIRLANIB</span></p>
+          <h1><span id="hero-title">Hər ilmədə</span><br><em id="hero-accent">bir hekayə.</em></h1>
+          <p class="hero-description" id="hero-description">İlmə-ilmə, sevgi ilə toxunan çantalar. Hər biri sizin gündəlik üslubunuza uyğun, özünəməxsus əl işi.</p>
+          <a class="button button-dark" id="hero-button" href="#collection">Kolleksiyaya bax <span aria-hidden="true">↗</span></a>
+          <div class="hero-note"><span class="note-star">✳</span><span id="hero-note">Hər məhsul sevgi ilə, tək-tək hazırlanır</span></div>
+        </div>
+        <div class="hero-art">
+          <img src="assets/crochet-bag.svg" alt="Toxunma çantanın əl işi illüstrasiyası" fetchpriority="high">
+          <div class="hero-stamp"><span>ƏL İŞİ</span><strong>NH</strong><span>BAKIDAN SEVGİ İLƏ</span></div>
+          <div class="hero-caption"><span id="hero-caption">Gündəlik zəriflik</span><br><span id="hero-caption-subtitle">NH kolleksiyası</span></div>
+        </div>
+        <a class="scroll-hint" href="#collection"><span></span> AŞAĞI SÜRÜŞDÜR</a>
+      </section>
+
+      <section class="collection-section page-width" id="collection">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" id="collection-eyebrow">NARGIZ'S HANDMADE · 01</p>
+            <h2><span id="collection-title">Seçilmiş</span> <em id="collection-accent">işlər</em></h2>
+          </div>
+          <p class="section-note" id="collection-description">Gündəlik həyatınıza rəng qatan,<br>əl ilə hazırlanmış özəl parçalar.</p>
+        </div>
+        <div class="collection-toolbar">
+          <div class="filters" role="group" aria-label="Məhsulları kateqoriyaya görə süz">
+            <button class="filter-chip is-active" data-filter="Hamısı" type="button">Hamısı</button>
+            <button class="filter-chip" data-filter="Çantalar" type="button">Çantalar</button>
+            <button class="filter-chip" data-filter="Aksesuarlar" type="button">Aksesuarlar</button>
+          </div>
+          <span class="product-count" id="product-count"></span>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="story-section" id="story">
+        <div class="story-image">
+          <img src="assets/crochet-bag.svg" alt="Toxunma çantanın ilmə naxışlı təsviri" loading="lazy">
+          <span class="story-image-label" id="about-image-caption">Kiçik detallar, böyük sevgi.</span>
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow" id="about-eyebrow">HƏR İLMƏDƏN BAŞLAYAN</p>
+          <h2><span id="about-title">Bir az səbir.</span><br><span id="about-title-prefix">Çoxlu</span> <em id="about-accent">sevgi.</em></h2>
+          <p id="about-description">Nargiz's Handmade-də hər çanta tələsmədən, diqqətlə və ilmə-ilmə toxunur. Sevdiyiniz rənglər, zövqlü detallar və uzun müddət yanınızda qalacaq əl işi.</p>
+          <a class="text-link" id="about-link" href="#contact">Bizimlə tanış olun <span aria-hidden="true">→</span></a>
+          <span class="story-monogram" aria-hidden="true">NH</span>
+        </div>
+      </section>
+
+      <section class="contact-section page-width" id="contact">
+        <p class="eyebrow" id="contact-eyebrow">SİZİN ÜÇÜN HAZIRLANIB</p>
+        <h2><span id="contact-title">Bəyəndiyiniz parçanı</span><br><em id="contact-accent">özünüzünküləşdirin.</em></h2>
+        <p id="contact-description">Rəng, sifariş və suallarınız üçün WhatsApp-da bizə yazın.</p>
+        <a class="button button-light" id="contact-button" href="https://wa.me/994774228246" target="_blank" rel="noreferrer">WhatsApp-da yaz <span aria-hidden="true">↗</span></a>
+        <span class="contact-seal" aria-hidden="true">NH</span>
+      </section>
+    </main>
+
+    <footer class="site-footer page-width">
+      <a class="brand footer-brand" href="#top"><span class="brand-mark">NH</span><span class="brand-name"><span data-brand-name>NARGIZ'S</span> <span>HANDMADE</span></span></a>
+      <span id="footer-tagline">Sevgi ilə, Bakıda hazırlanıb.</span>
+      <a id="footer-contact-link" href="https://wa.me/994774228246" target="_blank" rel="noreferrer">WhatsApp ilə sifariş ↗</a>
+    </footer>
+    <div class="site-toast" id="site-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <dialog class="admin-dialog" id="admin-dialog" aria-labelledby="admin-title">
+      <div class="admin-panel">
+        <div class="admin-heading">
+          <div><p class="eyebrow">NH · İDARƏETMƏ</p><h2 id="admin-title">İdarəetmə paneli</h2></div>
+          <button class="icon-button" id="admin-close" type="button" aria-label="İdarəetməni bağla">×</button>
+        </div>
+        <section class="admin-login" id="admin-login-panel" aria-labelledby="admin-login-title">
+          <p class="admin-intro">İdarəetmə bölməsinə daxil olmaq üçün Railway-də təyin etdiyiniz admin parolunu yazın.</p>
+          <form id="admin-login-form" class="settings-form">
+            <label>Admin parolu<input name="password" type="password" autocomplete="current-password" required></label>
+            <p class="form-message" id="admin-login-message" role="status"></p>
+            <button class="button button-dark form-submit" type="submit">Daxil ol <span aria-hidden="true">↗</span></button>
+          </form>
+        </section>
+        <div id="admin-workspace" hidden>
+        <p class="admin-intro">Dəyişikliklər serverdə saxlanılır və bütün ziyarətçilərə görünür.</p>
+        <form class="settings-form" id="site-settings-form">
+          <h3 class="admin-section-title">Saytın yazıları</h3>
+          <p class="settings-group-label">Brend və əsas hissə</p>
+          <label>Brend adı<input name="brandName" maxlength="60" required></label>
+          <label>Əsas başlıq — birinci sətir<input name="heroTitle" maxlength="80" required></label>
+          <label>Əsas başlıq — vurğulu sətir<input name="heroAccent" maxlength="80" required></label>
+          <label>Əsas hissənin kiçik başlığı<input name="heroEyebrow" maxlength="100" required></label>
+          <label>Əsas hissənin təsviri<textarea name="heroDescription" rows="3" maxlength="400" required></textarea></label>
+          <div class="form-row">
+            <label>Əsas düymənin yazısı<input name="heroButton" maxlength="50" required></label>
+            <label>Şəkil üzərində başlıq<input name="heroCaption" maxlength="70" required></label>
+          </div>
+          <label>Əsas hissənin alt qeydi<input name="heroNote" maxlength="120" required></label>
+          <label>Şəkil üzərində alt yazı<input name="heroCaptionSubtitle" maxlength="80" required></label>
+          <p class="settings-group-label">Məhsul kolleksiyası</p>
+          <label>Kolleksiya bölməsinin kiçik başlığı<input name="collectionEyebrow" maxlength="100" required></label>
+          <div class="form-row">
+            <label>Kolleksiya başlığı<input name="collectionTitle" maxlength="80" required></label>
+            <label>Vurğulu söz<input name="collectionAccent" maxlength="60" required></label>
+          </div>
+          <label>Kolleksiya təsviri<textarea name="collectionDescription" rows="2" maxlength="250" required></textarea></label>
+          <p class="settings-group-label">Haqqımızda</p>
+          <label>Haqqımızda bölməsinin kiçik başlığı<input name="aboutEyebrow" maxlength="100" required></label>
+          <div class="form-row">
+            <label>Başlığın birinci sətri<input name="aboutTitle" maxlength="80" required></label>
+            <label>Başlığın ikinci sətri<input name="aboutTitlePrefix" maxlength="60" required></label>
+          </div>
+          <label>Başlığın vurğulu sözü<input name="aboutAccent" maxlength="60" required></label>
+          <label>Haqqımızda mətni<textarea name="aboutDescription" rows="4" maxlength="700" required></textarea></label>
+          <label>Şəkil üzərində yazı<input name="aboutImageCaption" maxlength="100" required></label>
+          <label>Haqqımızda düyməsinin yazısı<input name="aboutLink" maxlength="60" required></label>
+          <p class="settings-group-label">Əlaqə və aşağı hissə</p>
+          <label>Əlaqə bölməsinin kiçik başlığı<input name="contactEyebrow" maxlength="100" required></label>
+          <div class="form-row">
+            <label>Əlaqə başlığı<input name="contactTitle" maxlength="80" required></label>
+            <label>Vurğulu sətir<input name="contactAccent" maxlength="80" required></label>
+          </div>
+          <label>Əlaqə mətni<textarea name="contactDescription" rows="2" maxlength="300" required></textarea></label>
+          <div class="form-row">
+            <label>WhatsApp düyməsinin yazısı<input name="contactButton" maxlength="50" required></label>
+            <label>WhatsApp nömrəsi<input name="whatsappNumber" inputmode="numeric" maxlength="20" placeholder="994774228246" required></label>
+          </div>
+          <label>Saytın aşağı hissəsindəki yazı<input name="footerTagline" maxlength="120" required></label>
+          <p class="form-message" id="settings-message" role="status"></p>
+          <button class="button button-dark form-submit" type="submit">Yazıları yadda saxla <span aria-hidden="true">↗</span></button>
+        </form>
+        <section class="hero-image-manager" aria-labelledby="hero-image-title">
+          <div class="hero-image-heading">
+            <div><h3 id="hero-image-title">Ana səhifənin əsas şəkli</h3><p>Hero bölməsində görünən şəkli istədiyiniz vaxt dəyişin.</p></div>
+            <img id="hero-image-preview" src="assets/crochet-bag.svg" alt="Ana səhifənin hazırkı əsas şəkli">
+          </div>
+          <label class="hero-image-picker" for="hero-image-input">
+            <span>＋ Yeni JPG şəkli seç</span>
+            <input id="hero-image-input" type="file" accept=".jpg,.jpeg,image/jpeg">
+          </label>
+          <p class="upload-help">Maksimum 15 MB · Şəkil serverdə saxlanılır.</p>
+          <div class="hero-image-actions">
+            <button class="button button-dark" id="hero-image-save" type="button" disabled>Şəkli yadda saxla</button>
+            <button class="button button-quiet" id="hero-image-reset" type="button">İlkin illüstrasiyaya qayıt</button>
+          </div>
+          <p class="form-message" id="hero-image-message" role="status"></p>
+        </section>
+        <form class="product-form" id="product-form">
+          <label class="upload-field" for="product-image">
+            <input id="product-image" name="image" type="file" accept=".jpg,.jpeg,image/jpeg" required>
+            <span class="upload-icon" aria-hidden="true">＋</span>
+            <span class="upload-title" id="upload-title">JPG şəkli seçin</span>
+            <span class="upload-help">Maksimum 15 MB · JPG / JPEG</span>
+            <img class="upload-preview" id="upload-preview" alt="Seçilmiş məhsul şəkli">
+          </label>
+          <div class="form-row">
+            <label>Məhsulun adı<input name="name" type="text" maxlength="70" placeholder="Məsələn, Payız çantası" required></label>
+            <label>Kateqoriya<select name="category"><option>Çantalar</option><option>Aksesuarlar</option></select></label>
+          </div>
+          <label>Təsvir<textarea name="description" rows="3" maxlength="320" placeholder="Məhsul haqqında qısa məlumat..." required></textarea></label>
+          <label>Qiymət <span class="optional">(istəyə bağlı)</span><input name="price" type="text" maxlength="30" placeholder="Məsələn, 85 AZN"></label>
+          <p class="form-message" id="form-message" role="status"></p>
+          <div class="form-actions">
+            <button class="button button-dark form-submit" id="product-submit" type="submit">Məhsulu əlavə et <span aria-hidden="true">↗</span></button>
+            <button class="button button-quiet" id="product-cancel-edit" type="button" hidden>Dəyişikliyi ləğv et</button>
+          </div>
+        </form>
+        <div class="admin-products">
+          <h3>Saytdakı məhsullar <span id="admin-product-count"></span></h3>
+          <div class="admin-product-list" id="admin-product-list"></div>
+        </div>
+        <section class="admin-orders" aria-labelledby="admin-orders-title">
+          <div class="admin-orders-heading">
+            <div>
+              <h3 id="admin-orders-title">Sifariş tarixçəsi</h3>
+              <p>Formadan yaranan sorğular görünür; WhatsApp-da mesajın göndərilməsi təsdiqlənmir.</p>
+            </div>
+            <button class="button button-quiet admin-orders-refresh" id="orders-refresh" type="button">Yenilə</button>
+          </div>
+          <p class="form-message" id="orders-message" role="status"></p>
+          <div class="admin-order-list" id="admin-order-list">
+            <p class="admin-empty">Sifariş tarixçəsi yüklənir...</p>
+          </div>
+        </section>
+        <p class="admin-disclaimer">Məhsullar və sayt yazıları serverdə saxlanılır. Şəkillərin deploydan sonra da qalması üçün Railway-də persistent volume qoşulmalıdır.</p>
+        <button class="button button-quiet admin-logout" id="admin-logout" type="button">Admin hesabından çıx</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="product-dialog" id="product-dialog" aria-label="Məhsul təfərrüatı">
+      <button class="icon-button product-close" id="product-close" type="button" aria-label="Bağla">×</button>
+      <img id="detail-image" src="" alt="">
+      <div class="product-detail-copy">
+        <p class="eyebrow" id="detail-category"></p>
+        <h2 id="detail-name"></h2>
+        <p id="detail-description"></p>
+        <strong id="detail-price"></strong>
+        <button class="button button-dark detail-add" id="detail-add" type="button">Səbətə əlavə et <span aria-hidden="true">＋</span></button>
+      </div>
+    </dialog>
+
+    <dialog class="admin-dialog cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+      <div class="admin-panel">
+        <div class="admin-heading">
+          <div><p class="eyebrow">NARGIZ'S HANDMADE · SİFARİŞ</p><h2 id="cart-title">Səbətiniz</h2></div>
+          <button class="icon-button" id="cart-close" type="button" aria-label="Səbəti bağla">×</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <p class="cart-message" id="cart-message" role="status"></p>
+        <div class="cart-actions">
+          <button class="button button-quiet" id="cart-continue" type="button">Alış-verişə davam et</button>
+          <button class="button button-dark" id="checkout-open" type="button">Sifarişi rəsmiləşdir <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="admin-dialog checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+      <div class="admin-panel">
+        <div class="admin-heading">
+          <div><p class="eyebrow">NARGIZ'S HANDMADE · ÇATDIRILMA</p><h2 id="checkout-title">Sifariş məlumatları</h2></div>
+          <button class="icon-button" id="checkout-close" type="button" aria-label="Sifarişi bağla">×</button>
+        </div>
+        <p class="admin-intro">Məlumatları doldurun; sifarişiniz WhatsApp-da hazır mesaj kimi açılacaq.</p>
+        <form class="checkout-form" id="checkout-form">
+          <div class="form-row">
+            <label>Ad<input name="firstName" autocomplete="given-name" maxlength="60" required></label>
+            <label>Soyad<input name="lastName" autocomplete="family-name" maxlength="60" required></label>
+          </div>
+          <label>Telefon nömrəsi<input name="phone" type="tel" autocomplete="tel" placeholder="+994 50 123 45 67" maxlength="24" required></label>
+          <label>Çatdırılma ünvanı<textarea name="address" autocomplete="street-address" rows="2" maxlength="300" placeholder="Şəhər, küçə, bina, mənzil..." required></textarea></label>
+          <div class="location-heading">
+            <label for="order-location">Xəritədən məkan <span class="optional">(istəyə bağlı)</span></label>
+            <button class="location-button" id="locate-me" type="button">Yerimi tap</button>
+          </div>
+          <p class="map-help">Xəritədə çatdırılma yerinə toxunun və ya “Yerimi tap” seçin.</p>
+          <div class="location-map" id="location-map" aria-label="Çatdırılma yerini seçmək üçün xəritə"></div>
+          <input id="order-location" name="location" type="hidden">
+          <a class="map-link" id="map-link" href="https://www.openstreetmap.org/" target="_blank" rel="noreferrer" hidden>Xəritədə seçilmiş yeri aç ↗</a>
+          <label>Əlavə qeyd <span class="optional">(istəyə bağlı)</span><textarea name="notes" rows="3" maxlength="500" placeholder="Sifarişinizlə bağlı xüsusi istəyiniz varsa yazın..."></textarea></label>
+          <p class="form-message" id="checkout-message" role="status"></p>
+          <button class="button button-dark form-submit" type="submit">WhatsApp-da sifarişi göndər <span aria-hidden="true">↗</span></button>
+          <p class="whatsapp-note">WhatsApp açıldıqdan sonra mesajı göndərmək üçün orada da “Göndər” düyməsinə basın.</p>
+        </form>
+      </div>
+    </dialog>
+  </body>
+</html>

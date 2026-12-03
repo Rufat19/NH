@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" role="img" aria-labelledby="title description">
+  <title id="title">Toxunma çanta illüstrasiyası</title>
+  <desc id="description">İlmə naxışlı, təbii rənglərdə əl işi çanta.</desc>
+  <defs>
+    <linearGradient id="backdrop" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d8cbb5"/>
+      <stop offset="1" stop-color="#eee8dd"/>
+    </linearGradient>
+    <linearGradient id="yarn" x1="0" y1="0" x2="0.9" y2="1">
+      <stop stop-color="#9b7956"/>
+      <stop offset="1" stop-color="#765a42"/>
+    </linearGradient>
+    <pattern id="crochet" width="38" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 16c5-13 12-13 19 0s14 13 19 0M-19 32c5-13 12-13 19 0S14 45 19 32s14-13 19 0 14 13 19 0" fill="none" stroke="#d4b895" stroke-width="4" stroke-linecap="round"/>
+      <path d="M19 0c5 13 12 13 19 0M0 16c5 13 12 13 19 0s14-13 19 0 14 13 19 0" fill="none" stroke="#594632" stroke-opacity=".72" stroke-width="3" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="weave" width="16" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 6h16M8 0v12" fill="none" stroke="#e7d5bb" stroke-opacity=".55" stroke-width="2"/>
+    </pattern>
+    <clipPath id="bag-shape">
+      <path d="M208 398q0-34 34-34h416q34 0 34 34l39 368q4 42-38 42H207q-42 0-38-42l39-368Z"/>
+    </clipPath>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="20"/>
+      <feOffset dy="18"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path fill="url(#backdrop)" d="M0 0h900v1000H0z"/>
+  <circle cx="727" cy="183" r="118" fill="#f3eadc" opacity=".58"/>
+  <path d="M78 846c164-42 493-48 742 10" fill="none" stroke="#c7b9a2" stroke-width="3" opacity=".7"/>
+  <g filter="url(#shadow)">
+    <path d="M329 404c2-168 45-246 137-246s135 78 137 246" fill="none" stroke="#604a36" stroke-width="34" stroke-linecap="round"/>
+    <path d="M329 404c2-168 45-246 137-246s135 78 137 246" fill="none" stroke="url(#crochet)" stroke-width="25" stroke-linecap="round"/>
+    <path d="M208 398q0-34 34-34h416q34 0 34 34l39 368q4 42-38 42H207q-42 0-38-42l39-368Z" fill="url(#yarn)" stroke="#624c37" stroke-width="9"/>
+    <g clip-path="url(#bag-shape)">
+      <path fill="url(#crochet)" d="M150 345h620v490H150z"/>
+      <path fill="url(#weave)" opacity=".55" d="M150 345h620v490H150z"/>
+      <path d="M185 410h530M174 760h556" stroke="#e6d4bb" stroke-width="9" opacity=".78"/>
+    </g>
+    <path d="M208 397q0-34 34-34h416q34 0 34 34" fill="none" stroke="#d3b792" stroke-width="13"/>
+    <path d="M410 410h90v107l-45-21-45 21z" fill="#f4eee3" stroke="#d1c3ac" stroke-width="3"/>
+    <text x="455" y="458" fill="#39433b" font-family="Georgia,serif" font-size="31" text-anchor="middle">NH</text>
+    <text x="455" y="480" fill="#737367" font-family="Arial,sans-serif" font-size="8" letter-spacing="2" text-anchor="middle">HANDMADE</text>
+    <path d="M196 452h536" stroke="#513f30" stroke-width="3" opacity=".4"/>
+  </g>
+  <g fill="#455043" font-family="Georgia,serif">
+    <text x="72" y="120" font-size="23" letter-spacing="5">NARGIZ'S</text>
+    <text x="72" y="151" font-size="12" letter-spacing="4">HANDMADE · BAKI</text>
+  </g>
+  <path d="M72 172h104" stroke="#68735b" stroke-width="2"/>
+</svg>
